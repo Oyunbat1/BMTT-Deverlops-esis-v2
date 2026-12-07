@@ -1,26 +1,330 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/* No dark theme yet: `dark:` only applies under a .dark ancestor, never from the OS setting. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * BMTT brand tokens — source of truth: BMTT Brand Book 2026 (§02 colors, §03 type).
+ * Mirrored in design/tokens.json for Figma Variables / Tokens Studio.
+ * Gold is the accent: keep it under ~10% of any screen.
+ */
+@theme {
+  /* three elevations only: resting card, raised (hover / floating), popover (dialogs, toasts, drawers) */
+  --shadow-card: 0 1px 2px rgb(11 26 61 / 0.04), 0 6px 20px -12px rgb(11 26 61 / 0.14);
+  --shadow-raised: 0 2px 4px rgb(11 26 61 / 0.04), 0 18px 44px -20px rgb(11 26 61 / 0.26);
+  --shadow-pop: 0 4px 10px rgb(11 26 61 / 0.06), 0 32px 72px -24px rgb(11 26 61 / 0.38);
+  --color-navy-deep: #0b1a3d;
+  --color-navy: #1a3675;
+  --color-royal: #2456c9;
+  --color-sky: #29b6e8;
+  --color-gold: #f5a623;
+  --color-gray: #7f7f7f;
+
+  --color-ink: #0b1a3d;
+  --color-ink-muted: #5b6478;
+  --color-line: #e3e8f2;
+  --color-surface: #ffffff;
+  --color-canvas: #f5f7fc;
+  --color-tint: #eef3fd;
+
+  /* Status — text-safe on white (≥4.5:1); fills use the -fill variants */
+  --color-ok: #0b7a3d;
+  --color-ok-fill: #2fb36a;
+  --color-warn: #8f5a00;
+  --color-warn-fill: #e8952a;
+  --color-err: #c0263d;
+
+  /* On-dark text tints (≥4.5:1 on royal and on navy-deep) */
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #dbe4f8;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Page frame: Stripe-width content column with guide rails */
+  --container-page: 1240px;
+
+  --radius-card: 16px;
+}
+
+/* shadcn/ui semantic tokens, mapped onto the brand palette (no dark theme yet) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f5f7fc;
+  --foreground: #0b1a3d;
+  --card: #ffffff;
+  --card-foreground: #0b1a3d;
+  --popover: #ffffff;
+  --popover-foreground: #0b1a3d;
+  --primary: #2456c9;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3fd;
+  --secondary-foreground: #1a3675;
+  --muted: #f5f7fc;
+  --muted-foreground: #5b6478;
+  --accent: #eef3fd;
+  --accent-foreground: #1a3675;
+  --destructive: #c0263d;
+  --border: #e3e8f2;
+  --input: #d5ddec;
+  --ring: #2456c9;
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Two-tone focus ring for links and buttons (text fields just change border colour, no halo). In base so shadcn's own ring wins on its components. */
+  .focus-ring:focus-visible,
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-royal);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Brand gradients (Brand Book p.6: Navy→Royal, Royal→Sky) */
+/* Footer and closing card: the navy of the state emblem (#1a3676) */
+.bg-brand-deep {
+  background: var(--color-navy);
+}
+.bg-brand-bright {
+  background: linear-gradient(120deg, var(--color-royal) 0%, var(--color-sky) 100%);
+}
+/* Heroes and the closing band: the same royal blue as the primary button, no glows or dot grids */
+.bg-brand-glow {
+  background: var(--color-royal);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 60;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Prose measure for Read surfaces */
+.measure {
+  max-width: 68ch;
+}
+
+/* Marquee edge fade */
+.fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* GuideFlight: 3D stage, switched on by GSAP (md+, motion allowed). Otherwise a plain grid. */
+.guide[data-flight="on"] .guide-stage {
+  height: 100svh;
+  padding: 0;
+  perspective: 1200px;
+  overflow: hidden;
+}
+.guide[data-flight="on"] .guide-space {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.guide[data-flight="on"] .guide-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 4rem 2rem 0;
+}
+.guide[data-flight="on"] .guide-list {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+.guide[data-flight="on"] .guide-card {
+  position: absolute;
+  left: calc(50% + var(--x));
+  top: calc(50% + var(--y) + 2rem);
+  width: 320px;
+  translate: -50% -50%;
+  will-change: transform, opacity, filter;
+}
+.guide[data-flight="on"] .guide-leader {
+  display: block;
+}
+
+/*
+ * Button hover, after mercury.com: the fill deepens over 300ms ease-out and a
+ * soft liquid glow trails the cursor inside the button (screen-blended, 60%).
+ * Position comes from FluidPointer; colours from the brand (white, Sky, Royal).
+ */
+[data-fluid] {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 0.3s cubic-bezier(0, 0, 0.2, 1),
+    background-color 0.3s cubic-bezier(0, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0, 0, 0.2, 1),
+    box-shadow 0.2s ease-out,
+    translate 0.15s ease-out;
+}
+[data-fluid]::before,
+[data-fluid]::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0, 0, 0.2, 1);
+}
+/* the blob under the cursor */
+[data-fluid]::before {
+  background:
+    radial-gradient(38px 26px at calc(var(--mx) + 10px) calc(var(--my) + 10px), rgb(255 255 255 / 0.85), transparent 70%),
+    radial-gradient(74px 48px at calc(var(--mx) - 8px) calc(var(--my) + 16px), rgb(41 182 232 / 0.9), transparent 72%),
+    radial-gradient(64px 44px at calc(var(--mx) + 34px) calc(var(--my) + 2px), rgb(140 120 255 / 0.55), transparent 70%);
+  filter: blur(7px);
+  mix-blend-mode: screen;
+}
+/* a slow swirl so the glow keeps moving while the pointer rests */
+[data-fluid]::after {
+  background:
+    radial-gradient(50px 34px at 30% 40%, rgb(41 182 232 / 0.55), transparent 70%),
+    radial-gradient(56px 38px at 70% 60%, rgb(255 255 255 / 0.35), transparent 70%);
+  background-size: 200% 200%;
+  filter: blur(9px);
+  mix-blend-mode: screen;
+}
+@media (hover: hover) {
+  [data-fluid]:hover::before { opacity: 0.6; }
+  [data-fluid]:hover::after { opacity: 0.35; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-fluid]:hover::after { animation: fluid-swirl 3.2s ease-in-out infinite alternate; }
+}
+@keyframes fluid-swirl {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+/* light fills (white, pale blue): tint instead of brighten */
+[data-fluid="tint"]::before {
+  background:
+    radial-gradient(70px 46px at var(--mx) calc(var(--my) + 8px), rgb(41 182 232 / 0.55), transparent 72%),
+    radial-gradient(60px 40px at calc(var(--mx) + 30px) var(--my), rgb(36 86 201 / 0.35), transparent 70%);
+  mix-blend-mode: multiply;
+}
+[data-fluid="tint"]::after {
+  background:
+    radial-gradient(50px 34px at 30% 40%, rgb(41 182 232 / 0.35), transparent 70%),
+    radial-gradient(56px 38px at 70% 60%, rgb(36 86 201 / 0.2), transparent 70%);
+  background-size: 200% 200%;
+  mix-blend-mode: multiply;
+}
+
+/*
+ * Route transitions (React <ViewTransition> in app/template.tsx).
+ * Old page: quick fade + lift + soft blur. New page: rises into place a beat later.
+ * The header is anchored so only the content moves.
+ */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: page-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(.page) {
+  animation: page-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+    filter: blur(4px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    filter: blur(6px);
+  }
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* reduced motion: keep a plain crossfade, drop movement and blur */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page) {
+    animation: page-fade 150ms linear reverse both;
+  }
+  ::view-transition-new(.page) {
+    animation: page-fade 200ms linear both;
+  }
+}
+@keyframes page-fade {
+  from { opacity: 0; }
 }

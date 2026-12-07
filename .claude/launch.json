@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "esisv2", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--prefix", "/Users/oyunbat/BMTT/esisv2", "--", "-p", "3210"], "port": 3210 }
+  ]
+}

@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "./ui";
 
@@ -8,7 +8,6 @@ const COL = "mx-auto w-full max-w-page px-6 sm:px-12 lg:px-16";
 const DEVELOPER: [string, string][] = [
   ["/apis", "API каталог"],
   ["/docs", "Эхлэх заавар"],
-  ["/status", "Үйлчилгээний төлөв"],
 ];
 
 const PARTNER: [string, string][] = [
@@ -26,14 +25,6 @@ export function SiteFooter() {
           <p className="mt-6 max-w-sm text-base leading-7 text-on-dark-muted">
             Боловсролын салбарын мэдээллийн системүүдийг нэг стандарт, нэг токеноор холбох албан ёсны хөгжүүлэгчийн портал.
           </p>
-          <Link
-            href="/status"
-            className="focus-ring mt-6 inline-flex h-10 items-center gap-2.5 rounded-full bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white/15"
-          >
-            <span className="size-2 rounded-full bg-ok-fill" aria-hidden />
-            Үйлчилгээний төлөв
-            <ArrowUpRight className="size-4 text-on-dark-muted" aria-hidden />
-          </Link>
         </div>
 
         <FooterCol title="Хөгжүүлэгч" links={DEVELOPER} />

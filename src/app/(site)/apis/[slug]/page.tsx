@@ -1,3 +1,4 @@
+import { Download } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -88,6 +89,14 @@ async function ApiDetail({ params }: { params: PageProps<"/apis/[slug]">["params
         </code>
         <CopyButton text={fullUrl} label="URL хуулах" what="URL" />
       </div>
+      <a
+        href={`/api/openapi/${api.slug}`}
+        download={`esis-openapi-${api.slug}.json`}
+        className="focus-ring mt-3 mr-5 inline-flex items-center gap-1.5 rounded text-sm font-semibold text-royal hover:underline"
+      >
+        <Download className="size-4" aria-hidden />
+        Энэ API-ийн OpenAPI файл татах
+      </a>
       <a href="#try" className="focus-ring mt-3 inline-flex items-center gap-1.5 rounded text-sm font-semibold text-royal lg:hidden">
         Туршиж үзэх рүү шилжих
         <Icon name="arrow" className="size-4 rotate-90" />

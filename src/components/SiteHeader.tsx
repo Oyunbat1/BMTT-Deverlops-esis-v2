@@ -12,11 +12,10 @@ import { LoginDialog } from "./LoginDialog";
 const NAV = [
   { href: "/apis", label: "API каталог" },
   { href: "/docs", label: "Эхлэх заавар" },
-  { href: "/status", label: "Төлөв" },
 ];
 
 /** Pages whose first section is the navy hero: the bar sits on it with light text until scrolled. */
-const DARK_TOP = (path: string) => path === "/apis" || path === "/docs" || path === "/status";
+const DARK_TOP = (path: string) => path === "/apis" || path === "/docs";
 /** Pages whose hero runs under the fixed bar (the home hero is white, so the bar keeps dark text). */
 const UNDER_BAR = (path: string) => path === "/" || DARK_TOP(path);
 

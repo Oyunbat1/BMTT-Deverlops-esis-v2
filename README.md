@@ -15,7 +15,6 @@ npm run build      # production build (Cache Components on)
 | `/apis`, `/apis/[slug]` | Catalog + API reference with sandbox |
 | `/docs` | Quickstart (replaces the v1 PDF guides) |
 | `/console` | Partner console (sample data) |
-| `/status` | Service status (sample data) |
 | `POST /api/sandbox/[slug]` | Sandbox responses in the HUB envelope |
 
 - Brand tokens: `src/app/globals.css` (`@theme`) ⇄ `design/tokens.json` (Figma / Tokens Studio).

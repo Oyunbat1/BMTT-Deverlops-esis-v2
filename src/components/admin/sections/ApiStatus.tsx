@@ -27,7 +27,7 @@ export function ApiStatus() {
   ];
 
   return (
-    <AdminPage title="API төлөв өөрчлөх" desc="Засвартай API-г каталог болон төлөвийн хуудсанд тэмдэглэнэ.">
+    <AdminPage title="API төлөв өөрчлөх" desc="Засвартай API-г каталогт тэмдэглэнэ.">
       <Panel
         flush
         title="API-н төлөв"
